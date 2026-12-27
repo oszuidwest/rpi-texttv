@@ -49,26 +49,26 @@ EOF
 echo -e "${GREEN}⎎ Raspberry Pi Tekst TV Set-up${NC}\n\n"
 
 # Gather user preferences
-prompt_user "DO_UPDATES" "y" "Perform OS updates? (y/n)" "y/n"
-prompt_user "INSTALL_VNC" "y" "Install VNC for remote control? (y/n)" "y/n"
-prompt_user "INSTALL_MPV" "y" "Install mpv for audio stream behind narrowcast? (y/n)" "y/n"
+prompt_user "DO_UPDATES" "y" "Perform OS updates? (y/n)" "y/n" || exit 1
+prompt_user "INSTALL_VNC" "y" "Install VNC for remote control? (y/n)" "y/n" || exit 1
+prompt_user "INSTALL_MPV" "y" "Install mpv for audio stream behind narrowcast? (y/n)" "y/n" || exit 1
 
 if [[ "$INSTALL_MPV" == "y" ]]; then
-  prompt_user "MPV_URL" "https://icecast.zuidwest.cloud/zuidwest.stl" "Audio stream URL for mpv" "str"
-  prompt_user "MPV_VOLUME" "60" "MPV volume (0-100)" "num"
+  prompt_user "MPV_URL" "https://icecast.zuidwest.cloud/zuidwest.stl" "Audio stream URL for mpv" "str" || exit 1
+  prompt_user "MPV_VOLUME" "60" "MPV volume (0-100)" "num" || exit 1
   if [[ "$MPV_VOLUME" -lt 0 || "$MPV_VOLUME" -gt 100 ]]; then
     echo -e "${RED}Volume must be between 0 and 100${NC}"
     exit 1
   fi
 fi
 
-prompt_user "CHROME_URL" "https://teksttv.zuidwest.cloud/zuidwest-1/" "URL to display in Chrome kiosk" "str"
+prompt_user "CHROME_URL" "https://teksttv.zuidwest.cloud/zuidwest-1/" "URL to display in Chrome kiosk" "str" || exit 1
 
 # All supported models (Pi 4/5/400/500) have dual HDMI
-prompt_user "USE_DUAL_SCREEN" "n" "Configure second HDMI output? (y/n)" "y/n"
+prompt_user "USE_DUAL_SCREEN" "n" "Configure second HDMI output? (y/n)" "y/n" || exit 1
 
 if [[ "$USE_DUAL_SCREEN" == "y" ]]; then
-  prompt_user "CHROME_URL_2" "$CHROME_URL" "URL for second screen" "str"
+  prompt_user "CHROME_URL_2" "$CHROME_URL" "URL for second screen" "str" || exit 1
   VIDEO_OPTIONS="$VIDEO_OPTIONS video=HDMI-A-2:1920x1080@50D"
   BOOT_OPTIONS="${BOOT_OPTIONS/vc4.force_hotplug=0x01/vc4.force_hotplug=0x03}"
 fi
@@ -76,7 +76,7 @@ fi
 # Limited RGB color range (16-235) instead of full range (0-255).
 # Required when feeding an HDMI-to-SDI converter (e.g. for vMix): SDI is
 # legal-range, so full-range RGB shows up with crushed blacks and clipped whites.
-prompt_user "LIMITED_RGB" "n" "Use limited color range (needed for SDI output)? (y/n)" "y/n"
+prompt_user "LIMITED_RGB" "n" "Use limited color range (needed for SDI output)? (y/n)" "y/n" || exit 1
 
 PI_MODEL=$(tr -d '\0' < /proc/device-tree/model 2>/dev/null || echo "")
 
