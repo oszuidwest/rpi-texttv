@@ -62,7 +62,7 @@ if [[ "$INSTALL_MPV" == "y" ]]; then
   fi
 fi
 
-prompt_user "CHROME_URL" "https://teksttv.zuidwest.cloud/zuidwest-1/" "URL to display in Chrome kiosk" "str" || exit 1
+prompt_user "CHROME_URL" "https://teksttv.zuidwest.cloud/markiezaat/" "URL to display in Chrome kiosk" "str" || exit 1
 
 # All supported models (Pi 4/5/400/500) have dual HDMI
 prompt_user "USE_DUAL_SCREEN" "n" "Configure second HDMI output? (y/n)" "y/n" || exit 1

@@ -36,7 +36,7 @@ The installer asks these questions. Press Enter to accept the default.
 | `INSTALL_MPV` | `y` | Play a background audio stream with `mpv` |
 | `MPV_URL` | `https://icecast.zuidwest.cloud/zuidwest.stl` | Audio stream used by `mpv` |
 | `MPV_VOLUME` | `60` | Audio volume from 0 to 100 |
-| `CHROME_URL` | `https://teksttv.zuidwest.cloud/zuidwest-1/` | Page shown on the first display |
+| `CHROME_URL` | `https://teksttv.zuidwest.cloud/markiezaat/` | Page shown on the first display |
 | `USE_DUAL_SCREEN` | `n` | Enable the second HDMI output |
 | `CHROME_URL_2` | Same as `CHROME_URL` | Page shown on the second display |
 | `LIMITED_RGB` | `n` | Send limited-range RGB for an HDMI-to-SDI chain |
